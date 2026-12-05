@@ -6,7 +6,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
 public class BankLoginTest {
@@ -36,8 +35,9 @@ public class BankLoginTest {
         $("[data-test-id=password] input").setValue(user.getPassword());
         $("[data-test-id=action-login]").click();
 
-        // "Неверно указан логин или пароль" в Unicode escape
-        $("[data-test-id=error-notification]").shouldHave(text("\u041D\u0435\u0432\u0435\u0440\u043D\u043E \u0443\u043A\u0430\u0437\u0430\u043D \u043B\u043E\u0433\u0438\u043D \u0438\u043B\u0438 \u043F\u0430\u0440\u043E\u043B\u044C"));
+        // Для заблокированного пользователя ДРУГОЙ текст ошибки!
+        // "Ошибка! Пользователь заблокирован" в Unicode escape
+        $("[data-test-id=error-notification]").shouldHave(text("\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u043D"));
     }
 
     @Test
@@ -48,6 +48,7 @@ public class BankLoginTest {
         $("[data-test-id=password] input").setValue(user.getPassword());
         $("[data-test-id=action-login]").click();
 
+        // "Неверно указан логин или пароль" в Unicode escape
         $("[data-test-id=error-notification]").shouldHave(text("\u041D\u0435\u0432\u0435\u0440\u043D\u043E \u0443\u043A\u0430\u0437\u0430\u043D \u043B\u043E\u0433\u0438\u043D \u0438\u043B\u0438 \u043F\u0430\u0440\u043E\u043B\u044C"));
     }
 
@@ -59,6 +60,7 @@ public class BankLoginTest {
         $("[data-test-id=password] input").setValue(DataGenerator.getWrongPassword());
         $("[data-test-id=action-login]").click();
 
+        // "Неверно указан логин или пароль" в Unicode escape
         $("[data-test-id=error-notification]").shouldHave(text("\u041D\u0435\u0432\u0435\u0440\u043D\u043E \u0443\u043A\u0430\u0437\u0430\u043D \u043B\u043E\u0433\u0438\u043D \u0438\u043B\u0438 \u043F\u0430\u0440\u043E\u043B\u044C"));
     }
 }

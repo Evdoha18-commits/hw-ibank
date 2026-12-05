@@ -5,6 +5,7 @@ import data.UserDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
@@ -23,9 +24,7 @@ public class BankLoginTest {
         $("[data-test-id=password] input").setValue(user.getPassword());
         $("[data-test-id=action-login]").click();
 
-        // В тестовом режиме сразу попадаем в личный кабинет
-        // Проверяем наличие заголовка h2 (без проверки текста из-за проблем с кодировкой)
-        $("h2").shouldBe(visible);
+        $("h2").shouldHave(text("Личный кабинет"));
     }
 
     @Test
@@ -36,18 +35,18 @@ public class BankLoginTest {
         $("[data-test-id=password] input").setValue(user.getPassword());
         $("[data-test-id=action-login]").click();
 
-        $("[data-test-id=error-notification]").shouldBe(visible);
+        $("[data-test-id=error-notification]").shouldHave(text("Неверно указан логин или пароль"));
     }
 
     @Test
     void shouldShowErrorForInvalidLogin() {
         UserDto user = DataGenerator.getRegisteredUser();
 
-        $("[data-test-id=login] input").setValue("wrongLogin");
+        $("[data-test-id=login] input").setValue(DataGenerator.getWrongLogin());
         $("[data-test-id=password] input").setValue(user.getPassword());
         $("[data-test-id=action-login]").click();
 
-        $("[data-test-id=error-notification]").shouldBe(visible);
+        $("[data-test-id=error-notification]").shouldHave(text("Неверно указан логин или пароль"));
     }
 
     @Test
@@ -55,9 +54,9 @@ public class BankLoginTest {
         UserDto user = DataGenerator.getRegisteredUser();
 
         $("[data-test-id=login] input").setValue(user.getLogin());
-        $("[data-test-id=password] input").setValue("wrongPassword");
+        $("[data-test-id=password] input").setValue(DataGenerator.getWrongPassword());
         $("[data-test-id=action-login]").click();
 
-        $("[data-test-id=error-notification]").shouldBe(visible);
+        $("[data-test-id=error-notification]").shouldHave(text("Неверно указан логин или пароль"));
     }
 }

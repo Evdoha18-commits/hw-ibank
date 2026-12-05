@@ -15,16 +15,17 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Gradle
-        uses: gradle/gradle-build-action@v2
-
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Setup Gradle
+        uses: gradle/gradle-build-action@v2
+
       - name: Start SUT
-        run: |
-          java -jar artifacts/app-ibank.jar -P:profile=test &
-          sleep 15
+        run: java -jar artifacts/app-ibank.jar -P:profile=test &
+
+      - name: Wait for SUT to be ready
+        run: curl --retry-connrefused --retry 15 --retry-delay 2 http://localhost:9999
 
       - name: Run tests
-        run: xvfb-run -a ./gradlew test --info -Dselenide.headless=true
+        run: ./gradlew test --info -Dselenide.headless=true

@@ -11,7 +11,6 @@ public class DataGenerator {
 
     private static final Faker faker = new Faker();
 
-    // Создаём пользователя через API
     public static UserDto registerUser(String login, String password, String status) {
         UserDto user = new UserDto(login, password, status);
 
@@ -28,17 +27,24 @@ public class DataGenerator {
         return user;
     }
 
-    // Генерим рандомного активного пользователя и сразу регистрируем
     public static UserDto getRegisteredUser() {
         String login = faker.name().username();
         String password = faker.internet().password();
         return registerUser(login, password, "active");
     }
 
-    // Генерим заблокированного
     public static UserDto getBlockedUser() {
         String login = faker.name().username();
         String password = faker.internet().password();
         return registerUser(login, password, "blocked");
+    }
+
+    // Неправильные данные теперь генерирует датагенератор, а не хардкод в тесте
+    public static String getWrongLogin() {
+        return "wrong_" + faker.name().username();
+    }
+
+    public static String getWrongPassword() {
+        return "wrong_" + faker.internet().password();
     }
 }

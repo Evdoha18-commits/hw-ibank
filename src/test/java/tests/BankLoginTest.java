@@ -24,7 +24,8 @@ public class BankLoginTest {
         $("[data-test-id=password] input").setValue(user.getPassword());
         $("[data-test-id=action-login]").click();
 
-        $("h2").shouldHave(text("Личный кабинет"));
+        // "Личный кабинет" в Unicode escape
+        $("h2").shouldHave(text("\u041B\u0438\u0447\u043D\u044B\u0439 \u043A\u0430\u0431\u0438\u043D\u0435\u0442"));
     }
 
     @Test
@@ -35,7 +36,8 @@ public class BankLoginTest {
         $("[data-test-id=password] input").setValue(user.getPassword());
         $("[data-test-id=action-login]").click();
 
-        $("[data-test-id=error-notification]").shouldHave(text("Неверно указан логин или пароль"));
+        // "Неверно указан логин или пароль" в Unicode escape
+        $("[data-test-id=error-notification]").shouldHave(text("\u041D\u0435\u0432\u0435\u0440\u043D\u043E \u0443\u043A\u0430\u0437\u0430\u043D \u043B\u043E\u0433\u0438\u043D \u0438\u043B\u0438 \u043F\u0430\u0440\u043E\u043B\u044C"));
     }
 
     @Test
@@ -46,7 +48,7 @@ public class BankLoginTest {
         $("[data-test-id=password] input").setValue(user.getPassword());
         $("[data-test-id=action-login]").click();
 
-        $("[data-test-id=error-notification]").shouldHave(text("Неверно указан логин или пароль"));
+        $("[data-test-id=error-notification]").shouldHave(text("\u041D\u0435\u0432\u0435\u0440\u043D\u043E \u0443\u043A\u0430\u0437\u0430\u043D \u043B\u043E\u0433\u0438\u043D \u0438\u043B\u0438 \u043F\u0430\u0440\u043E\u043B\u044C"));
     }
 
     @Test
@@ -57,6 +59,6 @@ public class BankLoginTest {
         $("[data-test-id=password] input").setValue(DataGenerator.getWrongPassword());
         $("[data-test-id=action-login]").click();
 
-        $("[data-test-id=error-notification]").shouldHave(text("Неверно указан логин или пароль"));
+        $("[data-test-id=error-notification]").shouldHave(text("\u041D\u0435\u0432\u0435\u0440\u043D\u043E \u0443\u043A\u0430\u0437\u0430\u043D \u043B\u043E\u0433\u0438\u043D \u0438\u043B\u0438 \u043F\u0430\u0440\u043E\u043B\u044C"));
     }
 }
